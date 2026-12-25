@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>別冊旧建築の地図</title>
   <meta name="description" content="noteの連載「別冊旧建築」に登場した建物を、記事ごとにたどる地図です。">
-  <meta name="robots" content="noindex">
+  
+  <link rel="canonical" href="https://alterbau.github.io/mook/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="別冊旧建築">
+  <meta property="og:title" content="別冊旧建築の地図">
+  <meta property="og:description" content="noteの連載「別冊旧建築」に登場した建物を、記事ごとにたどる地図です。">
+  <meta property="og:url" content="https://alterbau.github.io/mook/">
+  <meta property="og:image" content="https://alterbau.github.io/mook/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="別冊旧建築の地図。日本地図の上に、5色の印が並んでいます。">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f7f5f0">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%232b2622%22%20/%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M72%2090%20L118%2069%20L164%2090%20L210%2069%20V174%20L164%20195%20L118%20174%20L72%20195%20Z%22%20/%3E%20%3Cline%20x1%3D%22118%22%20y1%3D%2269%22%20x2%3D%22118%22%20y2%3D%22174%22%20/%3E%20%3Cline%20x1%3D%22164%22%20y1%3D%2290%22%20x2%3D%22164%22%20y2%3D%22195%22%20/%3E%20%3C/g%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2219%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cline%20x1%3D%22113%22%20y1%3D%22356%22%20x2%3D%22299%22%20y2%3D%22221%22%20/%3E%20%3Ccircle%20cx%3D%22232%22%20cy%3D%22332%22%20r%3D%2250.5%22%20/%3E%20%3Cpolyline%20points%3D%22315%2C134%20337%2C76%20449%2C228%20384%2C231%22%20/%3E%20%3Cpolygon%20points%3D%22299%2C221%20302%2C113%20403%2C251%22%20fill%3D%22%232b2622%22%20/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%22402%22%20cy%3D%22402%22%20r%3D%2244%22%20fill%3D%22%23d9a83c%22%20/%3E%20%3C/svg%3E">
@@ -1505,6 +1517,13 @@
     .pin-wrap.dim .ab-pin{opacity:.3}
     .pin-wrap.is-active .ab-pin{transform:scale(1.2);box-shadow:0 0 0 2px #fff,0 0 0 7px rgba(138, 100, 20,.35),0 4px 12px rgba(0,0,0,.45)}
     .pin-wrap .ab-ripple{border-color:var(--c);border-width:3px}
+    /* 大きく拡大したときは、建物を隠さないよう印を持ち上げ、細い線で場所を指す */
+    .pin-wrap .ab-pin{position:relative;top:0;transition:top .25s,transform .2s,opacity .2s}
+    .pin-wrap.lift .ab-pin{top:-46px}
+    .pin-wrap.lift::before{content:"";position:absolute;left:50%;bottom:50%;width:2px;height:36px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.92)}
+    .pin-wrap.lift::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px #fff}
+    .pin-wrap.lift.dim::before,.pin-wrap.lift.dim::after{opacity:.3}
+    @media (prefers-reduced-motion:reduce){.pin-wrap .ab-pin{transition:none}}
     .leaflet-tooltip.name{border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-strong);color:var(--ink);font:700 12px/1.4 var(--font-sans);padding:4px 11px;box-shadow:var(--shadow-sm)}
     .leaflet-tooltip.name::before{display:none}
     .pop-place{font-size:11.5px;font-weight:500;color:var(--ink-2)}
@@ -1782,7 +1801,30 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 const GSI='<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（一部加工） ｜ 位置の一部 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
 const BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const layerOf=id=>MAP_LAYERS.find(l=>l.id===id);
-const tileOf=(d,o)=>L.tileLayer(d.url,Object.assign({minNativeZoom:5,maxNativeZoom:d.maxZoom,maxZoom:18,attribution:GSI,errorTileUrl:BLANK},o));
+/* 地図の画像が届かないまま止まると、その区画だけ空白で残る。6秒待っても届かない画像は、
+   接続のしかた（crossOrigin の有無で別の接続になる）とアドレスの末尾を替えて読み直す。
+   止まった読み込みは同じアドレスの画像を待たせるので、末尾も替える。
+   画像がないと返ってきた区画は、全国にそろっている「地図」だけ1回読み直す。 */
+const Tiles=L.TileLayer.extend({createTile(c,done){
+  const img=document.createElement('img'), url=this.getTileUrl(c), again=this.options.again;
+  let n=0, timer;
+  const stop=()=>{clearTimeout(timer);img.onload=img.onerror=null;};
+  const load=()=>{
+    clearTimeout(timer);
+    if(n===2) img.removeAttribute('crossorigin'); else img.crossOrigin='anonymous';
+    img.src=n?url+'?r='+n:url;
+    if(n<3) timer=setTimeout(()=>{if(img.onload===ok){n++;load();}},6000);
+  };
+  const ok=()=>{stop();done(null,img);};
+  img.alt=''; img.onload=ok;
+  img.onerror=()=>{
+    clearTimeout(timer);
+    if(again&&n<1){n++;timer=setTimeout(()=>{if(img.onload===ok)load();},1500);return;}
+    stop();img.removeAttribute('crossorigin');img.src=BLANK;done(new Error('tile'),img);
+  };
+  load(); return img;
+}});
+const tileOf=(d,o)=>new Tiles(d.url,Object.assign({minNativeZoom:5,maxNativeZoom:d.maxZoom,maxZoom:18,attribution:GSI,again:d.group==='map'},o));
 let tile=null, under=null, def=null, cmpOn=false, cmpLayer=null, cmpY=null, before=null;
 const layerBtns={};
 const GROUPS=[['map','地図'],['terrain','地形'],['photo','航空写真（年代別）']];
@@ -1862,14 +1904,15 @@ document.addEventListener('animationstart',e=>{
 const pins=new Map();
 B.forEach((b,i)=>{
   b.i=i; if(!b.p) return;
-  const m=L.marker(b.p,{icon:L.divIcon({className:'pin-wrap',iconSize:[32,32],popupAnchor:[0,-15]}),title:b.n,riseOnHover:true}).addTo(map);
+  const m=L.marker(b.p,{icon:L.divIcon({className:'pin-wrap',iconSize:[32,32],popupAnchor:[0,-15]}),riseOnHover:true}).addTo(map);
+  m.getElement().setAttribute('aria-label',b.n); if(mobile.matches) m.getElement().title=b.n;
   const r=L.marker(b.p,{icon:L.divIcon({className:'pin-wrap',iconSize:[32,32]}),pane:'ripples',interactive:false,keyboard:false}).addTo(map);
   if(!mobile.matches) m.bindTooltip(esc(b.n),{direction:'top',offset:[0,-16],className:'name'});
   m.on('click',()=>go({b:i,a:cur.a&&b.refs.some(x=>x.a===cur.a)?cur.a:null},true));
   pins.set(i,{m,r});
 });
 function draw(){
-  const z=map.getZoom();
+  const z=map.getZoom(), lift=z>=16;
   B.forEach(b=>{
     const p=pins.get(b.i); if(!p) return;
     const ref=(cur.a&&b.refs.find(r=>r.a===cur.a))||(filter&&b.refs.find(r=>byKey[r.a].s===filter))||mainRef(b);
@@ -1878,14 +1921,16 @@ function draw(){
     const big=sel||(act&&(z>=11||few||(!cur.a&&ref.main)));
     const el=p.m.getElement(), re=p.r.getElement();
     const set=(e,o)=>{Object.entries(o).forEach(([k,v])=>e.classList.toggle(k,Boolean(v)));SER.forEach(x=>e.classList.toggle('k-'+x,x===s));};
-    set(el,{big,mid:z>=8,dim:!act&&!sel,'is-active':sel}); set(re,{});
+    set(el,{lift,big,mid:z>=8,dim:!act&&!sel,'is-active':sel}); set(re,{});
     el.innerHTML='<span class="ab-pin ab-pin--'+(b.gone?'ring':'solid')+'">'+(big?KANJI[s]:'')+'</span>';
     const rip=sel||(act&&(cur.a||filter||ref.main||z>=11));
     if(rip!==p.rip){re.innerHTML=rip?'<span class="ab-ripple"></span>':'';p.rip=rip;}
+    if(p.m.getTooltip()) p.m.getTooltip().options.offset=L.point(0,lift?-62:-16);
     p.m.setZIndexOffset(sel?3000:act?(ref.main?1500:1000):0);
   });
 }
-map.on('zoomend',draw);
+const popGap=()=>L.point(0,map.getZoom()>=16?-60:-14);
+map.on('zoomend',()=>{draw();if(pop&&pop.getElement()){pop.options.offset=popGap();pop.update();}});
 
 const pads=()=>{const r=panel.getBoundingClientRect();return mobile.matches
   ?{paddingTopLeft:[26,topBottom()+22],paddingBottomRight:[26,innerHeight-r.top+22]}
@@ -1914,7 +1959,7 @@ function openCard(b){
   box.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)go({a:t.dataset.a});});
   const p=pads(), top=topBottom()+12, room=(mobile.matches?panel.getBoundingClientRect().top:innerHeight)-top;
   document.documentElement.style.setProperty('--pop-h',Math.max(150,Math.min(440,room-90))+'px');
-  pop=L.popup({maxWidth:Math.min(290,innerWidth-56),minWidth:Math.min(250,innerWidth-56),offset:[0,-14],autoPanPaddingTopLeft:[mobile.matches?10:p.paddingTopLeft[0]-26,top],autoPanPaddingBottomRight:[14,mobile.matches?innerHeight-panel.getBoundingClientRect().top+10:16]})
+  pop=L.popup({maxWidth:Math.min(290,innerWidth-56),minWidth:Math.min(250,innerWidth-56),offset:popGap(),autoPanPaddingTopLeft:[mobile.matches?10:p.paddingTopLeft[0]-26,top],autoPanPaddingBottomRight:[14,mobile.matches?innerHeight-panel.getBoundingClientRect().top+10:16]})
     .setLatLng(b.p).setContent(box).openOn(map);
   $('cmp').classList.add('is-behind'); document.body.classList.add('has-popup');
 }
