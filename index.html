@@ -2076,7 +2076,7 @@ $('shareBtn').addEventListener('click',()=>{
   const u=cur.near?location.href.split('#')[0]:location.href;
   open('https://x.com/intent/post?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u),'_blank','noopener');
 });
-$('legend').innerHTML=SER.map(s=>'<li>'+seal(s)+FULL[s]+'</li>').join('')+'<li><span class="seal gone k-物語" aria-hidden="true">物</span>姿を消した建物</li>';
+$('legend').innerHTML=SER.map(s=>'<li>'+seal(s)+FULL[s]+'</li>').join('')+'<li><span class="seal gone k-見届け" aria-hidden="true">届</span>姿を消した建物</li>';
 const dlg=$('about');
 $('aboutBtn').addEventListener('click',()=>dlg.showModal());
 [$('aboutX'),$('aboutOk')].forEach(b=>b.addEventListener('click',()=>dlg.close()));
